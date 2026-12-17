@@ -44,6 +44,7 @@ jobs:
         with:
           name: ${{ matrix.asset }}
           path: ${{ matrix.asset }}.*
+          retention-days: 1 # only a hand-off to the release job; the Release keeps the binaries
 
   release:
     if: startsWith(github.ref, 'refs/tags/')
